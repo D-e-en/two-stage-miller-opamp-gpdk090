@@ -1,0 +1,54 @@
+// Generated for: spectre
+// Generated on: Dec 26 07:08:13 2026
+// Design library name: ANA90
+// Design cell name: opamp_tb_psrr
+// Design view name: schematic
+simulator lang=spectre
+global 0
+include "/home/buet/cadence/gpdk090_v4.6/libs.oa22/gpdk090/../../models/spectre/gpdk090.scs" section=NN
+
+// Library name: ANA90
+// Cell name: opamp
+// View name: schematic
+subckt opamp nb VDD VINN VINP VOUT VSS
+    NM4 (nb nb VSS VSS) gpdk090_nmos1v w=(2u) l=1u as=560f ad=320f \
+        ps=4.56u pd=2.32u m=(1)*(2) simM=(1)*(2)
+    NM3 (VOUT nb VSS VSS) gpdk090_nmos1v w=(1u) l=1u as=172f ad=160f \
+        ps=1.444u pd=1.32u m=(1)*(20) simM=(1)*(20)
+    NM2 (tail nb VSS VSS) gpdk090_nmos1v w=(2u) l=1u as=440f ad=320f \
+        ps=3.44u pd=2.32u m=(1)*(4) simM=(1)*(4)
+    NM1 (o1 VINP tail VSS) gpdk090_nmos1v w=(2u) l=1u as=440f ad=320f \
+        ps=3.44u pd=2.32u m=(1)*(4) simM=(1)*(4)
+    NM0 (n1 VINN tail VSS) gpdk090_nmos1v w=(2u) l=1u as=440f ad=320f \
+        ps=3.44u pd=2.32u m=(1)*(4) simM=(1)*(4)
+    PM2 (VDD o1 VOUT VDD) gpdk090_pmos1v w=(2u) l=1u as=344f ad=320f \
+        ps=2.544u pd=2.32u m=(1)*(20) simM=(1)*(20)
+    PM1 (VDD n1 o1 VDD) gpdk090_pmos1v w=(2u) l=1u as=440f ad=320f \
+        ps=3.44u pd=2.32u m=(1)*(4) simM=(1)*(4)
+    PM0 (VDD n1 n1 VDD) gpdk090_pmos1v w=(2u) l=1u as=440f ad=320f \
+        ps=3.44u pd=2.32u m=(1)*(4) simM=(1)*(4)
+    R0 (o1 Z) resistor r=3.5K
+    C0 (VOUT Z) capacitor c=1.0p
+ends opamp
+// End of subcircuit definition.
+
+// Library name: ANA90
+// Cell name: opamp_tb_psrr
+// View name: schematic
+I0 (net3 net4 net03 net5 net03 0) opamp
+V2 (net5 0) vsource dc=500.0m type=dc
+V0 (net4 0) vsource dc=1 mag=1 type=dc
+I3 (net4 net3) isource dc=16u type=dc
+C0 (net03 0) capacitor c=1p
+simulatorOptions options reltol=1e-3 vabstol=1e-6 iabstol=1e-12 temp=27 \
+    tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 rforce=1 maxnotes=5 maxwarns=5 \
+    digits=5 cols=80 pivrel=1e-3 sensfile="../psf/sens.output" \
+    checklimitdest=psf 
+ac ac start=1 stop=1G dec=20 annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts  where=rawfile
+saveOptions options save=allpub

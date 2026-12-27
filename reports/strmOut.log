@@ -1,0 +1,62 @@
+********************************************************************************
+Product   : Virtuoso(R) XStream Out
+Program   : @(#)$CDS: strmout version 6.1.5 12/12/2012 15:27 (sjfdl071) $
+          : sub-version  IC6.1.5.500.15 
+Started at: 27-Dec-2026  16:50:40
+User Name : buet
+Host Name : cadence
+Directory : /home/buet
+CADENCE Design Systems, Inc.
+********************************************************************************
+Info: Cellview Rev Num:99,  Tech Rev Num:59
+
+INFO (XSTRM-217): Reading the layer map file, /home/buet/cadence/gpdk090_v4.6/libs.oa22/gpdk090/gpdk090.layermap
+INFO (XSTRM-162): You have not used the viaMap option. If the OpenAccess design has native oaVia instances, use the -viaMap option for preserving oaVia instances in a Stream Out - Stream In round trip. Using the -viaMap option improves performance and VM usage of applications using the Streamed-In design.  For details on the viaMap option, refer to the "Design Data Translator's Reference" guide for XStream.
+
+Summary of Options :
+library                                 ANA90
+strmFile                                opamp.gds
+topCell                                 opamp
+view                                    layout
+logFile                                 strmOut.log
+techLib                                 gpdk090
+layerMap                                /home/buet/cadence/gpdk090_v4.6/libs.oa22/gpdk090/gpdk090.layermap
+case                                    Preserve
+convertDot                              node
+
+INFO (XSTRM-223): 1. Translating cellView gpdk090/M2_M1v/layout as STRUCTURE M2_M1v_0
+INFO (XSTRM-223): 2. Translating cellView gpdk090/M3_M2v/layout as STRUCTURE M3_M2v_1
+INFO (XSTRM-223): 3. Translating cellView ANA90/tap_cell/layout as STRUCTURE tap_cell
+INFO (XSTRM-223): 4. Translating cellView ANA90/opamp/layout as STRUCTURE opamp
+INFO (XSTRM-223): 5. Translating cellView gpdk090/pmos1v/layout as STRUCTURE pmos1v_0
+INFO (XSTRM-223): 6. Translating cellView gpdk090/nmos1v/layout as STRUCTURE nmos1v_1
+INFO (XSTRM-223): 7. Translating cellView gpdk090/nmos1v/layout as STRUCTURE nmos1v_2
+INFO (XSTRM-223): 8. Translating cellView gpdk090/mimcap/layout as STRUCTURE mimcap_3
+INFO (XSTRM-223): 9. Translating cellView gpdk090/resnsppoly/layout as STRUCTURE resnsppoly_4
+WARNING (XSTRM-35): The objects in the layer-purpose pair 'instance:drawing' are ignored. This is because the layer-purpose pair used in the design is not specified in the layer map file. Specify the layer-purpose pair in the layer map file and try again.
+
+Summary of Objects Translated:
+	Scalar Instances:                       57
+	Array Instances:                        0
+	Polygons:                               0
+	Paths:                                  61
+	Rectangles:                             4235
+	Lines:                                  0
+	Arcs:                                   0
+	Donuts:                                 0
+	Dots:                                   0
+	Ellipses:                               0
+	Boundaries:                             0
+	Area Blockages:                         0
+	Layer Blockages:                        0
+	Area Halos:                             0
+	Markers:                                0
+	Rows:                                   0
+	Standard Vias                           94
+	Custom Vias:                            0
+	Pathsegs:                               0
+	Text:                                   111
+	Cells:                                  9
+
+Elapsed Time: 0.8s   User Time: 0.8s   CPU Time: 0.1s   Peak VM: 928KB
+INFO (XSTRM-234): Translation completed. '0' error(s) and '1' warning(s) found.
